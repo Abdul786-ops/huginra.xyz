@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huginra - Premium Social Entertainment Experience</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <meta name="description" content="Huginra offers premium social entertainment experiences with engaging virtual interactions for adults in a secure environment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --midnight-teal: #0A2E36;           /* Midnight Teal */
+            --deep-aqua: #0D5C63;               /* Deep Aqua */
+            --turquoise: #17BEBB;               /* Turquoise */
+            --seafoam: #8FD5D2;                 /* Seafoam */
+            --mist-blue: #CDEDF6;               /* Mist Blue */
+            --dark-ocean: #05171B;              /* Dark Ocean */
+            --gradient-primary: linear-gradient(135deg, var(--deep-aqua) 0%, var(--turquoise) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--seafoam) 0%, var(--turquoise) 100%);
+            --gradient-dark: linear-gradient(135deg, #072228 0%, #0A2E36 100%);
+            --shadow-teal: 0 6px 24px rgba(13, 92, 99, 0.3);
+            --shadow-turquoise: 0 6px 24px rgba(23, 190, 187, 0.3);
+            --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.6);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+         }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--mist-blue);
+            background-color: var(--dark-ocean);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Age Disclaimer */
+        .age-notice {
+            background: var(--gradient-secondary);
+            color: var(--dark-ocean);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 46, 54, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        header.scrolled {
+            top: 0;
+            background-color: rgba(10, 46, 54, 0.95);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--turquoise);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            margin-right: 14px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--deep-aqua);
+            border-radius: 50%;
+            top: 6px;
+            left: 6px;
+            opacity: 0.8;
+        }
+
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--turquoise);
+            border-radius: 50%;
+            bottom: 6px;
+            right: 6px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-link {
+            color: var(--mist-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-link:hover {
+            color: var(--turquoise);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--mist-blue);
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            overflow: hidden;
+            padding-top: 40px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            opacity: 0.92;
+            z-index: -1;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        }
+
+         .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-heading {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            text-shadow: 0 0 20px rgba(13, 92, 99, 0.5);
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 15px rgba(13, 92, 99, 0.5); }
+            to { text-shadow: 0 0 25px rgba(13, 92, 99, 0.8), 0 0 40px rgba(23, 190, 187, 0.6); }
+        }
+
+        .hero-subheading {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--mist-blue);
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--dark-ocean);
+            box-shadow: var(--shadow-teal);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(13, 92, 99, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--turquoise);
+            border: 2px solid var(--turquoise);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(23, 190, 187, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Floating Animation Elements */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatAnimation 18s infinite linear;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 22%;
+            left: 12%;
+            width: 34px;
+            height: 34px;
+            animation-duration: 22s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 62%;
+            left: 82%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 28s;
+            animation-delay: 2.5s;
+        }
+
+        .floating-item:nth-child(3) {
+            top: 42%;
+            left: 64%;
+            width: 28px;
+            height: 28px;
+            animation-duration: 20s;
+            animation-delay: 1.2s;
+        }
+
+        .floating-item:nth-child(4) {
+            top: 72%;
+            left: 32%;
+            width: 22px;
+            height: 22px;
+            animation-duration: 25s;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-24px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        /* About Section (Moved to top as requested) */
+        .about-section {
+            background-color: var(--dark-ocean);
+        }
+
+        .about-container {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            margin-bottom: 2.2rem;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--mist-blue);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+            margin-top: 45px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: var(--midnight-teal);
+            padding: 36px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-dark);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(13, 92, 99, 0.15);
+        }
+
+        .team-member:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-teal);
+        }
+
+        .team-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+        }
+
+        .team-member h4 {
+            color: var(--turquoise);
+            margin-bottom: 8px;
+        }
+
+        .team-member p {
+            color: var(--mist-blue);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--midnight-teal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="40" fill="%230D5C63" /></pattern></defs><rect width="100" height="100" fill="url(%23grain)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .faq-container {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-item {
+            margin-bottom: 24px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            background: var(--midnight-teal);
+            border: 1px solid rgba(13, 92, 99, 0.15);
+        }
+
+        .faq-question {
+            padding: 24px;
+            background: var(--midnight-teal);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            color: var(--mist-blue);
+        }
+
+        .faq-question:hover {
+            background: rgba(13, 92, 99, 0.08);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--deep-aqua);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--dark-ocean);
+            color: var(--mist-blue);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 220px;
+            padding: 24px;
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: var(--midnight-teal);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+        }
+
+        .feature-card {
+            background: var(--dark-ocean);
+            border-radius: var(--border-radius-lg);
+            padding: 45px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(13, 92, 99, 0.15);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-teal);
+            border-color: rgba(13, 92, 99, 0.35);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card p {
+            color: var(--mist-blue);
+        }
+
+        /* Experiences Section */
+        .experiences-section {
+            background-color: var(--dark-ocean);
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+        }
+
+        .experience-card {
+            background: var(--midnight-teal);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(13, 92, 99, 0.15);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-teal);
+            border-color: rgba(13, 92, 99, 0.35);
+        }
+
+        .experience-image {
+            height: 220px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .experience-content {
+            padding: 28px;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .experience-description {
+            color: var(--mist-blue);
+            margin-bottom: 24px;
+        }
+
+        .experience-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--dark-ocean);
+            font-weight: 600;
+        }
+
+        .experience-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-teal);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--gradient-dark);
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="%230D5C63" /></pattern></defs><rect width="100" height="100" fill="url(%23dots)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(10, 46, 54, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(13, 92, 99, 0.15);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            color: var(--mist-blue);
+        }
+
+        .testimonial-text::before {
+            content: "";
+            font-size: 4.5rem;
+            position: absolute;
+            top: -24px;
+            left: -18px;
+            opacity: 0.2;
+            font-family: serif;
+            color: var(--deep-aqua);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .testimonial-author h4 {
+            margin-bottom: 6px;
+        }
+
+        .testimonial-author p {
+            color: var(--mist-blue);
+            font-size: 0.95rem;
+        }
+
+        .responsible-entertainment {
+            margin-top: 2.5rem;
+        }
+
+        .responsible-entertainment h5 {
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .responsible-logos img {
+            border-radius: 5px;
+            height: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--midnight-teal);
+            color: var(--mist-blue);
+            padding: 70px 0 36px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100' opacity='0.04'><defs><pattern id='lines' width='10' height='10' patternUnits='userSpaceOnUse'><line x1='0' y1='0' x2='10' y2='10' stroke='%230D5C63' stroke-width='0.5' /></pattern></defs><rect width='100' height='100' fill='url(%23lines)' /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--turquoise);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--mist-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--turquoise);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--mist-blue);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: var(--dark-ocean);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--mist-blue);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--mist-blue);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-heading {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subheading {
+                font-size: 1.3rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .section-heading {
+                font-size: 2.4rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--midnight-teal);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+                padding: 100px 0 30px;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 18px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .floating-item {
+                display: none;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid, .experiences-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Age Disclaimer -->
+    <div class="age-notice">
+        <div class="container">
+            <p>HUGINRA.XYZ IS A SOCIAL ENTERTAINMENT PLATFORM - YOU MUST BE 18+ TO ACCESS OUR CONTENT</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-compass"></i>
+                </div>
+                HUGINRA.XYZ
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Enter Now</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background" aria-hidden="true"></div>
+        <div class="floating-items" aria-hidden="true">
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-heading">Discover Next-Level Social Entertainment</h1>
+            <p class="hero-subheading">Huginra.xyz offers immersive digital experiences and engaging social interactions designed exclusively for adult audiences.</p>
+            <div class="cta-container">
+                <a href="play.html" class="btn btn-primary">Begin Your Journey</a>
+                <a href="#features" class="btn btn-secondary">Explore Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Moved to top as requested) -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-heading">About Huginra.xyz</h2>
+            <div class="about-container">
+                <p class="about-text">Huginra.xyz was founded by visionary creators dedicated to building captivating social platforms that foster meaningful connections and entertainment. Our mission is to deliver premium interactive experiences within a secure and responsible digital environment.</p>
+                <p class="about-text">We blend cutting-edge technology with creative design to craft memorable digital journeys. Our dedicated team continuously evolves our offerings while maintaining the highest standards of quality and user satisfaction.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Olivia Martinez</h4>
+                        <p>Innovation Director</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Ethan Johnson</h4>
+                        <p>Lead Developer</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4>Isabella Chen</h4>
+                        <p>Creative Designer</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Benjamin Wright</h4>
+                        <p>Security Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is Huginra.xyz completely free to access?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide complimentary access to our core experiences. Premium enhancements and exclusive content may be available through optional membership tiers.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How is my privacy protected on your platform?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We implement enterprise-grade encryption and strict privacy protocols to ensure all user information remains completely secure and confidential.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What devices support your platform?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our platform is fully optimized for desktop computers, tablets, and mobile devices, ensuring a seamless experience across all your devices.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-heading">Platform Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-shield feature-icon"></i>
+                    <h3 class="feature-title">Secure Interactions</h3>
+                    <p>All interactions are protected with advanced encryption, ensuring complete safety and privacy.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-laptop-code feature-icon"></i>
+                    <h3 class="feature-title">Cross-Platform</h3>
+                    <p>Seamless access on mobile, tablet, and desktop for a unified entertainment experience.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3 class="feature-title">High Performance</h3>
+                    <p>Optimized servers and real-time technology deliver a smooth, lag-free experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences-section" id="experiences">
+        <div class="container">
+            <h2 class="section-heading">Immersive Experiences</h2>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-vr-cardboard"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Virtual Worlds</h3>
+                        <p class="experience-description">Dive into interactive digital realms designed for unforgettable moments.</p>
+                        <a href="play.html" class="btn experience-btn">Explore Now</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-users"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Community Events</h3>
+                        <p class="experience-description">Participate in vibrant social events connecting people worldwide.</p>
+                        <a href="play.html" class="btn experience-btn">Join Events</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image"><i class="fas fa-star"></i></div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Exclusive Content</h3>
+                        <p class="experience-description">Access premium entertainment experiences available to members only.</p>
+                        <a href="play.html" class="btn experience-btn">Get Access</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-heading">What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Huginra.xyz offers the most immersive digital experiences I've ever seen. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <h4>Alex Carter</h4>
+                            <p>Digital Artist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The privacy features give me complete peace of mind while enjoying the platform."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4>Mia Roberts</h4>
+                            <p>Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Seamless and exciting! Their events keep me coming back again and again."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">D</div>
+                        <div>
+                            <h4>David Lee</h4>
+                            <p>Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><br>
+
+             <div class="responsible-entertainment">
+                <h5>Our Pledge: Play Smart, Play Safe</h5>
+                 <div class="responsible-logos">
+                    <a href="#" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>Enjoy Responsibly</text></svg>" alt="Enjoy Responsibly">
+                    </a>
+                    <a href="#" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>18+ Only</text></svg>" alt="18+ only">
+                    </a>
+                                        <a href="#" target="_blank">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A2E36' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%2317BEBB'>Data Privacy</text></svg>" alt="Data Privacy">
+                    </a>
+                </div>
+            </div>
+    </section>
+
+
+
+    <!-- Footer -->
+        
+ <footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-column">
+                <h3 class="footer-logo">Hugnira.xyz</h3>
+                <p class="footer-description">
+                    Step into next-level social entertainment – immersive virtual experiences, creative expression, and global interactions tailored exclusively for adults.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="play.html">Play Now</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#experiences">Featured Activities</a></li>
+                    <li><a href="#features">Why Choose Us?</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal & Policies -->
+            <div class="footer-column">
+                <h3>Legal & Policies</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="#">Responsible Entertainment</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li>Email: <a href="mailto:support@hugnira.xyz">support@hugnira.xyz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Legal Notice -->
+        <div class="legal-notice">
+            <p><strong>Important:</strong> Hugnira.xyz is strictly for audiences aged 18+ only. Content is for entertainment purposes; no gambling or real-money transactions are involved. Play responsibly.</p>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Hugnira.xyz. Premium Social Entertainment Experiences. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- JavaScript for Menu & FAQ -->
+    <script>
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        mobileBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach((item) => {
+            item.addEventListener('click', () => {
+                const parent = item.parentNode;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Sticky Header Scroll Effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
